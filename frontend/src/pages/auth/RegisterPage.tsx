@@ -41,6 +41,14 @@ export function RegisterPage() {
 
   return (
     <div className={styles.authPage}>
+      {/* ← BACK BUTTON ADD KAR */}
+      <button 
+        className={styles.backBtn} 
+        onClick={() => navigate('/')}
+      >
+        ← Back to Home
+      </button>
+
       <div className={styles.authCard}>
         <div className={styles.authHeader}>
           <div className={styles.authLogo}>CX</div>
