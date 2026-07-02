@@ -6,6 +6,7 @@
   background: var(--bg-primary);
   background-image: radial-gradient(ellipse at 50% 0%, rgba(108, 99, 255, 0.12) 0%, transparent 60%);
   padding: 24px;
+  position: relative; /* ← ADD KAR - backBtn ke liye */
 }
 
 .authCard {
@@ -59,4 +60,29 @@
   margin-top: 24px;
   font-size: 14px;
   color: var(--text-secondary);
+}
+
+/* ← YEH ADD KAR - Back Button Style */
+.backBtn {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  background: transparent;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  color: #a5b4fc;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.backBtn:hover {
+  background: rgba(99, 102, 241, 0.1);
+  border-color: rgba(99, 102, 241, 0.6);
+  color: #fff;
+  transform: translateX(-4px);
 }
