@@ -22,7 +22,11 @@ public class CorsConfig {
         
         // Split comma-separated origins from env var
         List<String> origins = Arrays.asList(allowedOrigins.split(","));
-        config.setAllowedOrigins(origins);
+        config.setAllowedOriginPatterns(List.of(
+    "http://localhost:5173",
+    "https://cultivationx.vercel.app",
+    "https://*.vercel.app"  // ← Sab Vercel preview URLs
+));
         
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
