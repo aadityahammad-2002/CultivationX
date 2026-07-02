@@ -12,6 +12,7 @@ import { MentorPage } from './pages/mentor/MentorPage';
 import { NexusPage } from './pages/nexus/NexusPage';
 import { DevDnaPage } from './pages/devdna/DevDnaPage';
 import { SettingsPage } from './pages/settings/SettingsPage';
+import LandingPage from './pages/landing/LandingPage'; // ← ADD KAR
 
 export default function App() {
   return (
@@ -32,6 +33,9 @@ export default function App() {
           }}
         />
         <Routes>
+          {/* Landing Page - Default Route */}
+          <Route path="/" element={<LandingPage />} />  {/* ← ADD KAR */}
+
           {/* Public */}
           <Route path="/login"    element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
@@ -39,7 +43,6 @@ export default function App() {
 
           {/* Protected */}
           <Route element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
-            <Route index element={<Navigate to="/dashboard" replace />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/rise"      element={<RisePage />} />
             <Route path="/mentor"    element={<MentorPage />} />
@@ -48,8 +51,8 @@ export default function App() {
             <Route path="/settings"  element={<SettingsPage />} />
           </Route>
 
-          {/* Fallback */}
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          {/* Fallback - Landing pe redirect */}
+          <Route path="*" element={<Navigate to="/" replace />} />  {/* ← CHANGE KAR */}
         </Routes>
       </BrowserRouter>
     </AuthProvider>
