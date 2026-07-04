@@ -220,7 +220,8 @@ public class ResumeService {
         try {
             Path dir = Paths.get(uploadDir, userId.toString());
             Files.createDirectories(dir);
-            String filename = UUID.randomUUID() + "_" + file.getOriginalFilename();
+            String safeName = Paths.get(file.getOriginalFilename()).getFileName().toString();
+            String filename = UUID.randomUUID() + "_" + safeName;
             Path filePath = dir.resolve(filename);
             file.transferTo(filePath);
             return filePath.toString();

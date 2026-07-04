@@ -5,7 +5,7 @@ import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
-
+import jakarta.persistence.Convert;
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
@@ -59,7 +59,11 @@ private String currentRole;
 
     // ===== GITHUB INTEGRATION (Nexus) =====
     private String githubUsername;
-    private String githubAccessToken;       // stored encrypted
+
+    @Convert(converter = com.cultivationx.security.CryptoConverter.class)
+    private String githubAccessToken;
+
+    @Convert(converter = com.cultivationx.security.CryptoConverter.class)
     private String githubRefreshToken;
     private LocalDateTime githubConnectedAt;
     private LocalDateTime githubLastSyncAt;
