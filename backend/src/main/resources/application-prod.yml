@@ -2,39 +2,22 @@ server:
   port: ${PORT:8080}
   servlet:
     context-path: /api
-
 spring:
   application:
     name: CultivationX
-
   datasource:
-    url: jdbc:h2:mem:cultivationx;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
-    driver-class-name: org.h2.Driver
-    username: sa
-    password:
-
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
   jpa:
     hibernate:
-      ddl-auto: none
-    show-sql: true
-    defer-datasource-initialization: true   # ← ADD THIS LINE
-
-  h2:
-    console:
-      enabled: true
-      path: /h2-console
-
-  sql:
-    init:
-      mode: always
-      schema-locations: classpath:schema.sql
-
+      ddl-auto: update
+    show-sql: false
   servlet:
     multipart:
       enabled: true
       max-file-size: 10MB
       max-request-size: 10MB
-
   ai:
     openai:
       api-key: ${GROQ_API_KEY}
@@ -44,12 +27,10 @@ spring:
           model: llama-3.3-70b-versatile
           temperature: 0.7
           max-tokens: 4096
-
 jwt:
   secret: ${JWT_SECRET}
   expiration: 86400000
   refresh-expiration: 604800000
-
 app:
   crypto:
     secret: ${CRYPTO_SECRET}
@@ -66,6 +47,5 @@ app:
   leetcode:
     graphql-url: https://leetcode.com/graphql
     api-base-url: https://leetcode.com
-
 cors:
   allowed-origins: ${CORS_ORIGINS}
