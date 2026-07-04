@@ -25,7 +25,7 @@ public ResponseEntity<ApiResponse<Void>> handleGenericException(Exception ex) {
     return ResponseEntity
             .status(HttpStatus.INTERNAL_SERVER_ERROR)
  .body(ApiResponse.error("Something went wrong. Please try again."));
-}}
+}
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiResponse<Map<String, String>>> handleValidationErrors(MethodArgumentNotValidException ex) {
