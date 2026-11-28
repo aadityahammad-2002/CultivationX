@@ -1,40 +1,39 @@
-logging:
-  level:
-    org.hibernate.SQL: DEBUG
-    org.hibernate.orm.jdbc.bind: TRACE
-    org.hibernate.tool.schema: DEBUG
 server:
   port: ${PORT:8080}
   servlet:
     context-path: /api
+
 spring:
   application:
     name: CultivationX
-    datasource:
-    url: jdbc:h2:file:./data/cultivationx
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:cultivationx;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
     driver-class-name: org.h2.Driver
     username: sa
     password:
 
-    jpa:
-    database-platform: org.hibernate.dialect.H2Dialect
+  jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: none
     show-sql: false
-    properties:
-      hibernate:
-        format_sql: true
-        default_batch_fetch_size: 20
+    defer-datasource-initialization: true
 
   h2:
     console:
-      enabled: true
-      path: /h2-console
+      enabled: false
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
   servlet:
     multipart:
       enabled: true
       max-file-size: 10MB
       max-request-size: 10MB
+
   ai:
     openai:
       api-key: ${GROQ_API_KEY}
@@ -44,10 +43,12 @@ spring:
           model: llama-3.3-70b-versatile
           temperature: 0.7
           max-tokens: 4096
+
 jwt:
   secret: ${JWT_SECRET}
   expiration: 86400000
   refresh-expiration: 604800000
+
 app:
   crypto:
     secret: ${CRYPTO_SECRET}
@@ -64,5 +65,6 @@ app:
   leetcode:
     graphql-url: https://leetcode.com/graphql
     api-base-url: https://leetcode.com
+
 cors:
   allowed-origins: ${CORS_ORIGINS}
