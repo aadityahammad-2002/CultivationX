@@ -8,7 +8,7 @@ spring:
     name: CultivationX
 
   datasource:
-    url: jdbc:h2:mem:cultivationx;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:cultivationx;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
     driver-class-name: org.h2.Driver
     username: sa
     password:
@@ -16,13 +16,12 @@ spring:
   jpa:
     hibernate:
       ddl-auto: none
-    show-sql: true
-    defer-datasource-initialization: true   # ← ADD THIS LINE
+    show-sql: false
+    defer-datasource-initialization: true
 
   h2:
     console:
-      enabled: true
-      path: /h2-console
+      enabled: false
 
   sql:
     init:
