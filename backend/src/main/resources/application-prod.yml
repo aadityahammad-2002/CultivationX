@@ -16,11 +16,15 @@ spring:
     username: sa
     password:
 
-  jpa:
+    jpa:
     database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
       ddl-auto: update
     show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        default_batch_fetch_size: 20
 
   h2:
     console:
